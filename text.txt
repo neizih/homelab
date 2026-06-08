@@ -1,0 +1,36 @@
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+admin@ip-172-31-39-114:~$ sudo docker ps -a
+CONTAINER ID   IMAGE       COMMAND           CREATED          STATUS          PORTS                                         NAMES
+f343b83c97ef   guestbook   "python app.py"   27 seconds ago   Up 26 seconds   0.0.0.0:8000->5000/tcp, [::]:8000->5000/tcp   stoic_chandrasekhar
+admin@ip-172-31-39-114:~$ docker log f343b83c97ef
+docker: unknown command: docker log
+
+Run 'docker --help' for more information
+admin@ip-172-31-39-114:~$ sudo docker logs f343b83c97ef
+/usr/local/lib/python3.13/site-packages/flask_limiter/_extension.py:364: UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+  warnings.warn(
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+Press CTRL+C to quit
+[2026-06-04 23:34:03,695] ERROR in app: Exception on / [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/app/app.py", line 33, in index
+    cur.execute("SELECT entries.*, COUNT(responses.id) AS reply_count FROM ENTRIES LEFT JOIN responses ON entries.id = responses.entry_id GROUP BY entries.id")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: ENTRIES
+168.197.99.138 - - [04/Jun/2026 23:34:03] "GET / HTTP/1.1" 500 -
+168.197.99.138 - - [04/Jun/2026 23:34:03] "GET /favicon.ico HTTP/1.1" 404 -
+admin@ip-172-31-39-114:~$
